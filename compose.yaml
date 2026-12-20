@@ -1,0 +1,23 @@
+services:
+  fieldroom:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      HOST: 0.0.0.0
+      API_PORT: 3001
+      DATABASE_PATH: /app/data/incidents.sqlite
+      FAULT_DUPLICATE_PARTICIPANT: ${FAULT_DUPLICATE_PARTICIPANT:-false}
+      FAULT_MAP_POSITION: ${FAULT_MAP_POSITION:-false}
+      FAULT_FROZEN_VIDEO_LIVE: ${FAULT_FROZEN_VIDEO_LIVE:-false}
+      FAULT_STALE_TELEMETRY: ${FAULT_STALE_TELEMETRY:-false}
+      FAULT_DUPLICATE_CHAT: ${FAULT_DUPLICATE_CHAT:-false}
+      FAULT_LOST_ANNOTATIONS: ${FAULT_LOST_ANNOTATIONS:-false}
+      FAULT_HISTORY_ORDER: ${FAULT_HISTORY_ORDER:-false}
+      FAULT_DELAYED_SYNC_MS: ${FAULT_DELAYED_SYNC_MS:-0}
+      FAULT_DRONE_VIDEO_MAPPING: ${FAULT_DRONE_VIDEO_MAPPING:-false}
+    volumes:
+      - fieldroom-data:/app/data
+
+volumes:
+  fieldroom-data:

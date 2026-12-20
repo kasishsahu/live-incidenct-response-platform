@@ -1,0 +1,227 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\kasis\\live-incident-response\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--workers=1",
+      "--grep=shared annotations survive"
+    ],
+    "configFile": "C:\\Users\\kasis\\live-incident-response\\playwright.config.ts",
+    "rootDir": "C:/Users/kasis/live-incident-response/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/kasis/live-incident-response/artifacts/fault-evidence/2026-12-20T06-22-07-930Z/fault_lost_annotations/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/kasis/live-incident-response/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\kasis\\live-incident-response\\artifacts\\fault-evidence\\2026-12-20T06-22-07-930Z\\fault_lost_annotations\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\kasis\\live-incident-response\\tests",
+        "snapshotDir": "C:\\Users\\kasis\\live-incident-response\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5174",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\kasis\\live-incident-response\\artifacts\\fault-evidence\\2026-12-20T06-22-07-930Z\\fault_lost_annotations/playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev",
+      "url": "http://127.0.0.1:5174",
+      "reuseExistingServer": false,
+      "timeout": 60000,
+      "env": {
+        "DATABASE_PATH": "data/fault-testing.sqlite",
+        "API_PORT": "3002",
+        "HOST": "127.0.0.1",
+        "VITE_PORT": "5174",
+        "FAULT_DUPLICATE_PARTICIPANT": "false",
+        "FAULT_MAP_POSITION": "false",
+        "FAULT_FROZEN_VIDEO_LIVE": "false",
+        "FAULT_STALE_TELEMETRY": "false",
+        "FAULT_DUPLICATE_CHAT": "false",
+        "FAULT_LOST_ANNOTATIONS": "true",
+        "FAULT_HISTORY_ORDER": "false",
+        "FAULT_DELAYED_SYNC_MS": "0",
+        "FAULT_DRONE_VIDEO_MAPPING": "false"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "semantic.spec.ts",
+      "file": "semantic.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "shared annotations survive a late join",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7880,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('incident-map').getByText('North access blocked')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('incident-map').getByText('North access blocked') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('incident-map').getByText('North access blocked')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('incident-map').getByText('North access blocked')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('incident-map').getByText('North access blocked') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('incident-map').getByText('North access blocked')\u001b[22m\n\n    at C:\\Users\\kasis\\live-incident-response\\tests\\semantic.spec.ts:143:90",
+                    "location": {
+                      "file": "C:\\Users\\kasis\\live-incident-response\\tests\\semantic.spec.ts",
+                      "column": 90,
+                      "line": 143
+                    },
+                    "snippet": " \u001b[90m 141 |\u001b[39m   \u001b[36mconst\u001b[39m lateJoiner \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39mnewPage()\n \u001b[90m 142 |\u001b[39m   \u001b[36mawait\u001b[39m joinRoom(lateJoiner\u001b[33m,\u001b[39m incident\u001b[33m,\u001b[39m \u001b[32m'Relief Team'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 143 |\u001b[39m   \u001b[36mawait\u001b[39m expect(lateJoiner\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'incident-map'\u001b[39m)\u001b[33m.\u001b[39mgetByText(\u001b[32m'North access blocked'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m     |\u001b[39m                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 144 |\u001b[39m })\n \u001b[90m 145 |\u001b[39m\n \u001b[90m 146 |\u001b[39m test(\u001b[32m'incident history is ordered newest first'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kasis\\live-incident-response\\tests\\semantic.spec.ts",
+                        "column": 90,
+                        "line": 143
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('incident-map').getByText('North access blocked')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('incident-map').getByText('North access blocked') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('incident-map').getByText('North access blocked')\u001b[22m\n\n\n  141 |   const lateJoiner = await context.newPage()\n  142 |   await joinRoom(lateJoiner, incident, 'Relief Team')\n> 143 |   await expect(lateJoiner.getByTestId('incident-map').getByText('North access blocked')).toBeVisible()\n      |                                                                                          ^\n  144 | })\n  145 |\n  146 | test('incident history is ordered newest first', async ({ page }) => {\n    at C:\\Users\\kasis\\live-incident-response\\tests\\semantic.spec.ts:143:90"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T06:22:57.980Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\kasis\\live-incident-response\\artifacts\\fault-evidence\\2026-12-20T06-22-07-930Z\\fault_lost_annotations\\test-results\\semantic-shared-annotations-survive-a-late-join-chromium\\test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\kasis\\live-incident-response\\artifacts\\fault-evidence\\2026-12-20T06-22-07-930Z\\fault_lost_annotations\\test-results\\semantic-shared-annotations-survive-a-late-join-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kasis\\live-incident-response\\artifacts\\fault-evidence\\2026-12-20T06-22-07-930Z\\fault_lost_annotations\\test-results\\semantic-shared-annotations-survive-a-late-join-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kasis\\live-incident-response\\artifacts\\fault-evidence\\2026-12-20T06-22-07-930Z\\fault_lost_annotations\\test-results\\semantic-shared-annotations-survive-a-late-join-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kasis\\live-incident-response\\tests\\semantic.spec.ts",
+                    "column": 90,
+                    "line": 143
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39d1a39d8711a7a10435-c160dd3488a5fb121263",
+          "file": "semantic.spec.ts",
+          "line": 132,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-20T06:22:54.533Z",
+    "duration": 12225.397,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

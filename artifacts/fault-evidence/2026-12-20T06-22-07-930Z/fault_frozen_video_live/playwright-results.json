@@ -1,0 +1,222 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\kasis\\live-incident-response\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--workers=1",
+      "--grep=a live video stream advances"
+    ],
+    "configFile": "C:\\Users\\kasis\\live-incident-response\\playwright.config.ts",
+    "rootDir": "C:/Users/kasis/live-incident-response/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/kasis/live-incident-response/artifacts/fault-evidence/2026-12-20T06-22-07-930Z/fault_frozen_video_live/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/kasis/live-incident-response/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\kasis\\live-incident-response\\artifacts\\fault-evidence\\2026-12-20T06-22-07-930Z\\fault_frozen_video_live\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\kasis\\live-incident-response\\tests",
+        "snapshotDir": "C:\\Users\\kasis\\live-incident-response\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5174",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\kasis\\live-incident-response\\artifacts\\fault-evidence\\2026-12-20T06-22-07-930Z\\fault_frozen_video_live/playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev",
+      "url": "http://127.0.0.1:5174",
+      "reuseExistingServer": false,
+      "timeout": 60000,
+      "env": {
+        "DATABASE_PATH": "data/fault-testing.sqlite",
+        "API_PORT": "3002",
+        "HOST": "127.0.0.1",
+        "VITE_PORT": "5174",
+        "FAULT_DUPLICATE_PARTICIPANT": "false",
+        "FAULT_MAP_POSITION": "false",
+        "FAULT_FROZEN_VIDEO_LIVE": "true",
+        "FAULT_STALE_TELEMETRY": "false",
+        "FAULT_DUPLICATE_CHAT": "false",
+        "FAULT_LOST_ANNOTATIONS": "false",
+        "FAULT_HISTORY_ORDER": "false",
+        "FAULT_DELAYED_SYNC_MS": "0",
+        "FAULT_DRONE_VIDEO_MAPPING": "false"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "semantic.spec.ts",
+      "file": "semantic.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a live video stream advances and remains mapped to its selected drone",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4652,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\nCall Log:\n- Timeout 3500ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\nCall Log:\n- Timeout 3500ms exceeded while waiting on the predicate\n    at C:\\Users\\kasis\\live-incident-response\\tests\\semantic.spec.ts:113:6",
+                    "location": {
+                      "file": "C:\\Users\\kasis\\live-incident-response\\tests\\semantic.spec.ts",
+                      "column": 6,
+                      "line": 113
+                    },
+                    "snippet": " \u001b[90m 111 |\u001b[39m   \u001b[36mconst\u001b[39m frameAtStart \u001b[33m=\u001b[39m \u001b[33mNumber\u001b[39m(\u001b[36mawait\u001b[39m frame\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-frame-counter'\u001b[39m))\n \u001b[90m 112 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m \u001b[33mNumber\u001b[39m(\u001b[36mawait\u001b[39m frame\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-frame-counter'\u001b[39m))\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m3500\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 113 |\u001b[39m     \u001b[33m.\u001b[39mtoBeGreaterThan(frameAtStart)\n \u001b[90m     |\u001b[39m      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 114 |\u001b[39m })\n \u001b[90m 115 |\u001b[39m\n \u001b[90m 116 |\u001b[39m test(\u001b[32m'shared messages reach a second user exactly once'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page\u001b[33m,\u001b[39m context }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kasis\\live-incident-response\\tests\\semantic.spec.ts",
+                        "column": 6,
+                        "line": 113
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\nCall Log:\n- Timeout 3500ms exceeded while waiting on the predicate\n\n  111 |   const frameAtStart = Number(await frame.getAttribute('data-frame-counter'))\n  112 |   await expect.poll(async () => Number(await frame.getAttribute('data-frame-counter')), { timeout: 3500 })\n> 113 |     .toBeGreaterThan(frameAtStart)\n      |      ^\n  114 | })\n  115 |\n  116 | test('shared messages reach a second user exactly once', async ({ page, context }) => {\n    at C:\\Users\\kasis\\live-incident-response\\tests\\semantic.spec.ts:113:6"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T06:22:24.951Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\kasis\\live-incident-response\\artifacts\\fault-evidence\\2026-12-20T06-22-07-930Z\\fault_frozen_video_live\\test-results\\semantic-a-live-video-stre-08ba4-apped-to-its-selected-drone-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kasis\\live-incident-response\\artifacts\\fault-evidence\\2026-12-20T06-22-07-930Z\\fault_frozen_video_live\\test-results\\semantic-a-live-video-stre-08ba4-apped-to-its-selected-drone-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kasis\\live-incident-response\\artifacts\\fault-evidence\\2026-12-20T06-22-07-930Z\\fault_frozen_video_live\\test-results\\semantic-a-live-video-stre-08ba4-apped-to-its-selected-drone-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kasis\\live-incident-response\\tests\\semantic.spec.ts",
+                    "column": 6,
+                    "line": 113
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39d1a39d8711a7a10435-7409aecc5cf5a55f3764",
+          "file": "semantic.spec.ts",
+          "line": 102,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-20T06:22:21.473Z",
+    "duration": 8994.875,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
