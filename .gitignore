@@ -28,3 +28,55 @@ artifacts/playwright-results.json
 *.njsproj
 *.sln
 *.sw?
+# Environment variables
+.env
+.env.*
+!.env.example
+*.local
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Python
+__pycache__/
+.pytest_cache/
+
+# Build files
+dist/
+dist-ssr/
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Local databases
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
+
+# Playwright
+artifacts/test-results/
+artifacts/playwright-results.json
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+# Generated Playwright evidence
+artifacts/fault-evidence/
+artifacts/test-results/
+artifacts/playwright-results.json
