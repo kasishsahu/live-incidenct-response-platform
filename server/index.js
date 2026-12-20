@@ -77,9 +77,19 @@ db.exec(`
 const now = () => new Date().toISOString()
 const room = (id) => `incident:${id}`
 const isLocalOrigin = (origin) => {
-  if (!origin) return true
   try {
-    return ['localhost', '127.0.0.1', '::1'].includes(new URL(origin).hostname)
+    return ['localhost', '127.0.0.1', '::1', '[::1]'].includes(new URL(origin).hostname)
+  } catch {
+    return false
+  }
+}
+const isAllowedOrigin = (origin, request) => {
+  if (!origin || isLocalOrigin(origin)) return true
+  try {
+    const forwardedProtocol = request.headers['x-forwarded-proto']?.split(',')[0].trim()
+    const protocol = forwardedProtocol || request.protocol
+    const requestOrigin = new URL(`${protocol}://${request.headers.host}`).origin
+    return new URL(origin).origin === requestOrigin
   } catch {
     return false
   }
@@ -88,20 +98,17 @@ const app = express()
 const httpServer = createServer(app)
 const io = new Server(httpServer, {
   cors: { origin: (origin, callback) => callback(null, isLocalOrigin(origin)) },
+  allowRequest: (request, callback) => callback(null, isAllowedOrigin(request.headers.origin, request)),
 })
 
 app.use((req, res, next) => {
   const origin = req.headers.origin
+  res.vary('Origin')
   if (origin) {
-    try {
-      const { hostname } = new URL(origin)
-      if (!['localhost', '127.0.0.1', '::1'].includes(hostname)) {
-        return res.status(403).json({ error: 'Cross-origin requests are not allowed.' })
-      }
-      res.setHeader('Access-Control-Allow-Origin', origin)
-    } catch {
-      return res.status(403).json({ error: 'Invalid request origin.' })
+    if (!isAllowedOrigin(origin, req)) {
+      return res.status(403).json({ error: 'Cross-origin requests are not allowed.' })
     }
+    res.setHeader('Access-Control-Allow-Origin', origin)
   }
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
   res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS')
@@ -382,6 +389,7 @@ if (existsSync(resolve('dist'))) {
   app.get('/{*path}', (_req, res) => res.sendFile(resolve('dist/index.html')))
 }
 
-httpServer.listen(port, process.env.HOST ?? '127.0.0.1', () => {
-  console.log(`Incident API listening on http://127.0.0.1:${port}`)
+const host = process.env.HOST ?? '0.0.0.0'
+httpServer.listen(port, host, () => {
+  console.log(`Incident API listening on http://${host}:${port}`)
 })
